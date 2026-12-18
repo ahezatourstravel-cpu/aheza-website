@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aheza Tours &amp; Travel — Rwanda's premier luxury tour operator. Gorilla trekking, Akagera safari, Lake Kivu, Kigali city tours and more. Memories That Stay.">
+  <meta name="keywords" content="Rwanda tours, gorilla trekking Rwanda, Akagera safari, Lake Kivu, Kigali tour, Nyungwe forest, Aheza Tours">
+  <meta property="og:title" content="Aheza Tours &amp; Travel — Memories That Stay">
+  <meta property="og:description" content="Experience Rwanda like never before. Expert-led gorilla treks, safaris, and lake escapes crafted for the discerning traveller.">
+  <meta property="og:image" content="assets/images/gorilla.jpg">
+  <title>Aheza Tours &amp; Travel — Memories That Stay</title>
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; frame-src 'none'; form-action 'none'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' blob:; connect-src 'self' https://api.emailjs.com https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net; upgrade-insecure-requests">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), fullscreen=(self)">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark">
+</head>
+<body>
+
+<!-- ══════════════════ NAV ══════════════════ -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#">
+    <img class="logo-img" src="assets/images/logo.png" alt="Aheza Tours &amp; Travel">
+    <div class="logo-text">
+      <span class="logo-name">Aheza Tours</span>
+      <span class="logo-sub">&amp; Travel &middot; Rwanda</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#experiences">Experiences</a></li>
+    <li><a href="#why">Why Aheza</a></li>
+    <li><a href="#about" onclick="openAboutModal()">About</a></li>
+    <li><a href="#tips">Travel Tips</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openPlanModal()">Plan Your Trip</button>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══════════════════ MOBILE MENU ══════════════════ -->
+<div class="mobile-overlay" id="mobileMenu" role="dialog" aria-label="Navigation menu">
+  <button class="mobile-close" id="mobileClose" aria-label="Close menu">&#10005;</button>
+  <a href="#experiences" onclick="closeMobile()">Experiences</a>
+  <a href="#why" onclick="closeMobile()">Why Aheza</a>
+  <a href="#" onclick="closeMobile(); openAboutModal()">About</a>
+  <a href="#tips" onclick="closeMobile()">Travel Tips</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+  <a href="tel:+250792252491" style="font-size:1rem;font-family:'Montserrat',sans-serif;letter-spacing:.1em;color:var(--gold)">+250 792 252 491</a>
+</div>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section id="hero">
+  <img class="hero-bg" src="assets/images/landscape.jpg" alt="Rwanda — Land of a Thousand Hills">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Rwanda &middot; East Africa &middot; The Land of a Thousand Hills</p>
+    <h1 class="hero-title">
+      Experience Rwanda<br>
+      <em>Like Never Before</em>
+    </h1>
+    <p class="hero-sub">Memories That Stay</p>
+    <div class="hero-btns">
+      <a href="#experiences" class="btn-gold">Explore Experiences</a>
+      <a href="#contact" class="btn-ghost">Plan My Journey</a>
+    </div>
+    <button class="watch-video-btn" onclick="openVideoModal()" aria-label="Watch Visit Rwanda">
+      <span class="watch-video-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+      </span>
+      Take a View
+    </button>
+  </div>
+  <div class="hero-scroll">
+    <span>Discover</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════════════ VIDEO MODAL ══════════════════ -->
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Visit Rwanda video">
+  <button class="video-modal-close" onclick="closeVideoModal()" aria-label="Close video">&#10005;</button>
+  <div class="video-modal-inner">
+    <p class="video-modal-title">Visit Rwanda</p>
+    <video id="heroVideo" muted loop playsinline preload="metadata" aria-label="Visit Rwanda video">
+      <source src="assets/Visit Rwanda.mp4" type="video/mp4">
+      Your browser does not support video playback.
+    </video>
+    <audio id="heroAudio" controls preload="metadata" aria-label="Visit Rwanda soundtrack">
+      <source src="assets/Visit Rwanda.mp3" type="audio/mpeg">
+      Your browser does not support audio playback.
+    </audio>
+  </div>
+</div>
+
+<!-- ══════════════════ WHY AHEZA ══════════════════ -->
+<section id="why">
+  <div class="reveal">
+    <p class="section-tag">The Aheza Difference</p>
+    <h2 class="section-title" style="color:var(--white)">Journeys Crafted<br><em style="color:var(--gold-light)">With Purpose</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal d1">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c-1.5 0-2.5 1-2.5 2.5S10.5 9 12 9s2.5-1 2.5-2.5S13.5 4 12 4z"/><path d="M7 9c-1.2 0-2 .9-2 2s.8 2 2 2"/><path d="M17 9c1.2 0 2 .9 2 2s-.8 2-2 2"/><path d="M8 13c0 4 1.8 7 4 7s4-3 4-7"/><path d="M9.5 12.5c0-.8.6-1.5 1.5-1.5h2c.9 0 1.5.7 1.5 1.5"/></svg>
+      </div>
+      <h3>Expert-Led Treks</h3>
+      <p>Our certified guides bring Rwanda's wildlife and culture to life with deep local knowledge and genuine passion for conservation.</p>
+    </div>
+    <div class="why-card reveal d2">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2-6.3-4.5-6.3 4.5 2.3-7.2-6-4.6h7.6z"/></svg>
+      </div>
+      <h3>Tailor-Made</h3>
+      <p>Every itinerary is curated around you — your pace, your passions, your story. No two Aheza journeys are alike.</p>
+    </div>
+    <div class="why-card reveal d3">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><path d="M12 6v8"/><path d="M9 9c1.5 1.5 4.5 1.5 6 0"/></svg>
+      </div>
+      <h3>Responsible Travel</h3>
+      <p>Eco-conscious tourism that uplifts local communities and protects Rwanda's extraordinary ecosystems.</p>
+    </div>
+    <div class="why-card reveal d1">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 5H4a3 3 0 0 0 3 5"/><path d="M17 5h3a3 3 0 0 1-3 5"/></svg>
+      </div>
+      <h3>Seamless Service</h3>
+      <p>From airport transfers to luxury lodges, we handle every detail so you stay present in every moment.</p>
+    </div>
+    <div class="why-card reveal d2">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="m9.5 12 1.8 1.8L15 10.2"/></svg>
+      </div>
+      <h3>Fully Licensed</h3>
+      <p>Aheza Tours &amp; Travel is officially registered and licensed in Rwanda, giving you complete peace of mind.</p>
+    </div>
+    <div class="why-card reveal d3">
+      <div class="why-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a2 2 0 0 1 2-2h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2h-1C9.6 19 3 12.4 3 4z"/></svg>
+      </div>
+      <h3>24/7 Support</h3>
+      <p>Our team is reachable round the clock throughout your journey — because great travel deserves great backup.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ EXPERIENCES ══════════════════ -->
+<section id="experiences">
+  <div class="exp-intro reveal">
+    <p class="section-tag">Our Experiences</p>
+    <h2 class="section-title">Rwanda's Most<br><em>Remarkable Wonders</em></h2>
+    <div class="divider"></div>
+    <p>From ancient forests to modern cityscapes, Rwanda offers encounters that redefine travel. Tap any card to read more.</p>
+  </div>
+  <div class="exp-grid">
+
+    <!-- Gorilla — featured large -->
+    <button class="exp-card reveal" onclick="openBlog('gorilla')">
+      <img src="assets/images/gorilla.jpg" alt="Mountain gorillas in Volcanoes National Park">
+      <div class="exp-overlay"></div>
+      <div class="exp-info">
+        <p class="exp-tag">Volcanoes National Park</p>
+        <h3 class="exp-name">Gorilla Trekking</h3>
+        <p class="exp-desc">Trek through misty highland forests to encounter the world's last mountain gorillas in their natural habitat.</p>
+        <span class="exp-btn">Read More &#8594;</span>
+      </div>
+    </button>
+
+    <!-- Cultural Experience -->
+    <button class="exp-card reveal d1" onclick="openBlog('akagera')">
+      <img src="assets/images/akagera.jpg" alt="Traditional Intore dancers performing near Volcanoes National Park">
+      <div class="exp-overlay"></div>
+      <div class="exp-info">
+        <p class="exp-tag">Northern Province</p>
+        <h3 class="exp-name">Cultural Experience</h3>
+        <p class="exp-desc">Witness the electrifying Intore dance and immerse yourself in Rwanda's living traditions.</p>
+        <span class="exp-btn">Read More &#8594;</span>
+      </div>
+    </button>
+
+    <!-- Lake Kivu -->
+    <button class="exp-card reveal d2" onclick="openBlog('kivu')">
+      <img src="assets/images/kivu_boat.jpg" alt="Boat cruise on Lake Kivu">
+      <div class="exp-overlay"></div>
+      <div class="exp-info">
+        <p class="exp-tag">Western Province</p>
+        <h3 class="exp-name">Lake Kivu</h3>
+        <p class="exp-desc">Sail the stunning lake, island-hop, kayak and unwind at lakeshore retreats.</p>
+        <span class="exp-btn">Read More &#8594;</span>
+      </div>
+    </button>
+
+    <!-- Kigali -->
+    <button class="exp-card reveal d1" onclick="openBlog('kigali')">
+      <img src="assets/images/kigali1.jpg" alt="Kigali city skyline">
+      <div class="exp-overlay"></div>
+      <div class="exp-info">
+        <p class="exp-tag">Capital City</p>
+        <h3 class="exp-name">Kigali City Tour</h3>
+        <p class="exp-desc">Discover Africa's most vibrant and clean capital — galleries, cuisine, history and innovation.</p>
+        <span class="exp-btn">Read More &#8594;</span>
+      </div>
+    </button>
+
+    <!-- Nyungwe -->
+    <button class="exp-card reveal d2" onclick="openBlog('nyungwe')">
+      <img src="assets/images/nyungwe.jpg" alt="Nyungwe Forest canopy walkway">
+      <div class="exp-overlay"></div>
+      <div class="exp-info">
+        <p class="exp-tag">Nyungwe National Park</p>
+        <h3 class="exp-name">Nyungwe Forest</h3>
+        <p class="exp-desc">Walk the spectacular canopy walkway through one of Africa's oldest rainforests.</p>
+        <span class="exp-btn">Read More &#8594;</span>
+      </div>
+    </button>
+
+    <!-- Akagera Safari -->
+    <button class="exp-card reveal d3" onclick="openBlog('akageraSafari')">
+      <img src="assets/images/Screenshot 2026-12-12 085745.png" alt="Safari vehicle on a track in Akagera National Park">
+      <div class="exp-overlay"></div>
+      <div class="exp-info">
+        <p class="exp-tag">Akagera National Park</p>
+        <h3 class="exp-name">Akagera Safari</h3>
+        <p class="exp-desc">Classic Big Five safari in Rwanda's only savanna park — a triumphant conservation story.</p>
+        <span class="exp-btn">Read More &#8594;</span>
+      </div>
+    </button>
+
+  </div>
+</section>
+
+<!-- ══════════════════ BLOG MODAL ══════════════════ -->
+<div class="blog-modal" id="blogModal" role="dialog" aria-modal="true" aria-label="Experience details">
+  <div class="blog-inner" id="blogInner">
+    <button class="blog-close" onclick="closeBlog()" aria-label="Close">&#10005;</button>
+    <img class="blog-hero" id="blogHeroImg" src="" alt="">
+    <div class="blog-body" id="blogBody"></div>
+  </div>
+</div>
+
+<!-- ══════════════════ STATS ══════════════════ -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="reveal">
+      <div class="stat-num" id="positiveReviewCount">100+</div>
+      <div class="stat-label">Happy Travellers</div>
+    </div>
+    <div class="reveal d1">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Locally Guided</div>
+    </div>
+    <div class="reveal d2">
+      <div class="stat-num">5&#9733;</div>
+      <div class="stat-label">Service Standard</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ GALLERY ══════════════════ -->
+<section id="gallery">
+  <div class="gallery-header reveal">
+    <p class="section-tag" style="color:var(--gold)">The Rwanda We Know</p>
+    <h2 class="section-title">A Country That<br><em>Captivates</em></h2>
+  </div>
+  <div class="strip-wrap" style="margin-top:3rem">
+    <div class="gallery-strip" id="galleryStrip"></div>
+  </div>
+</section>
+
+<!-- ══════════════════ TRAVEL TIPS ══════════════════ -->
+<section id="tips">
+  <div class="reveal">
+    <p class="section-tag">Insider Knowledge</p>
+    <h2 class="section-title">Travel Tips for<br><em>Rwanda</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="tips-grid">
+    <div class="tip-card reveal d1">
+      <div class="tip-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>
+      </div>
+      <h3>Best Time to Visit</h3>
+      <p>June–September is the dry season — ideal for gorilla trekking and safaris. February–May offers lush green scenery and fewer crowds.</p>
+    </div>
+    <div class="tip-card reveal d2">
+      <div class="tip-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.5 1.5 1.5 4 0 5.5s-4 1.5-5.5 0L9 15l3.5-3.5z"/><path d="m17.5 6.5-7 7"/><path d="M14 4l1.5 1.5"/><path d="m6 16 2 2"/><path d="M4 18l1 1"/></svg>
+      </div>
+      <h3>Health &amp; Vaccinations</h3>
+      <p>Yellow fever vaccination is required. We recommend malaria prophylaxis and consulting your doctor 6–8 weeks before travel.</p>
+    </div>
+    <div class="tip-card reveal d3">
+      <div class="tip-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 6v.01M18 6v.01M6 18v.01M18 18v.01"/></svg>
+      </div>
+      <h3>Currency &amp; Payments</h3>
+      <p>Rwandan Franc (RWF) is the local currency. USD is widely accepted. ATMs are available in Kigali and major towns.</p>
+    </div>
+    <div class="tip-card reveal d1">
+      <div class="tip-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M4 12h16"/></svg>
+      </div>
+      <h3>What to Pack</h3>
+      <p>Neutral-coloured, long-sleeved clothing for trekking. Light layers for evenings. Sturdy waterproof hiking boots are essential.</p>
+    </div>
+    <div class="tip-card reveal d2">
+      <div class="tip-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2.5 2v1.5l4-1 4 1V21l-2.5-2v-5.5z"/></svg>
+      </div>
+      <h3>Getting Here</h3>
+      <p>Kigali International Airport connects to major hubs including Nairobi, Addis Ababa, Dubai, Brussels and Amsterdam.</p>
+    </div>
+    <div class="tip-card reveal d3">
+      <div class="tip-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6M9 8h2"/></svg>
+      </div>
+      <h3>Permits &amp; Visas</h3>
+      <p>Rwanda offers visa-on-arrival and e-visa for most nationalities. Gorilla permits must be booked in advance — Aheza handles it all.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ REVIEWS ══════════════════ -->
+<section id="reviews">
+  <div class="reveal">
+    <p class="section-tag">Guest Reviews</p>
+    <h2 class="section-title" id="reviewsHeading" style="color:var(--white)">Share Your<br><em style="color:var(--gold-light)">Experience</em></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="review-grid" id="reviewGrid"></div>
+
+
+
+  <!-- Review Submission Form -->
+  <div class="review-form-wrap reveal" style="margin-top:4rem">
+    <h3>Share Your Experience</h3>
+    <p>Recently travelled with us? We would love to hear about your journey.</p>
+    <label style="font-size:.59rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45);display:block;margin-bottom:.5rem">Your Rating</label>
+    <div class="star-row" id="starRow">
+      <button type="button" onclick="setStars(1)" aria-label="1 star">&#9733;</button>
+      <button type="button" onclick="setStars(2)" aria-label="2 stars">&#9733;</button>
+      <button type="button" onclick="setStars(3)" aria-label="3 stars">&#9733;</button>
+      <button type="button" onclick="setStars(4)" aria-label="4 stars">&#9733;</button>
+      <button type="button" onclick="setStars(5)" aria-label="5 stars">&#9733;</button>
+    </div>
+    <div class="rf-grid">
+      <div class="rf-group"><label>Full Name</label><input type="text" id="rv-name" placeholder="Your name"></div>
+      <div class="rf-group"><label>Country</label><select id="rv-country" class="country-select"></select></div>
+    </div>
+    <div class="rf-group">
+      <label>Experience</label>
+      <select id="rv-exp">
+        <option value="">— Which experience? —</option>
+        <option>Gorilla Trekking</option>
+        <option>Akagera Safari</option>
+        <option>Lake Kivu Retreat</option>
+        <option>Kigali City Tour</option>
+        <option>Nyungwe Forest</option>
+        <option>Cultural Experience</option>
+        <option>Full Rwanda Tour</option>
+      </select>
+    </div>
+    <div class="rf-group" style="margin-top:.8rem">
+      <label>Your Review</label>
+      <textarea id="rv-text" placeholder="Tell us about your Aheza experience..."></textarea>
+    </div>
+    <button class="btn-gold" style="margin-top:1.2rem" onclick="submitReview()">Submit Review</button>
+  </div>
+</section>
+
+<!-- ══════════════════ SERVICES ══════════════════ -->
+<section id="services">
+  <p class="section-tag" style="text-align:center">What We Offer</p>
+  <h2 class="section-title reveal" style="text-align:center;color:var(--white)">Our Services</h2>
+  <p class="services-intro reveal">
+    Beyond curated experiences, Aheza takes care of every detail of your journey —
+    so all you have to do is arrive and enjoy Rwanda.
+  </p>
+
+  <div class="services-grid">
+    <div class="service-card reveal d1">
+      <div class="service-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l9-7 9 7v11"/><path d="M9 21v-7h6v7"/></svg>
+      </div>
+      <h3>Accommodation Booking</h3>
+      <p>From boutique lodges to luxury safari camps, we handpick and book stays that match your style and budget.</p>
+    </div>
+
+    <div class="service-card reveal d2">
+      <div class="service-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2.5 2v1.5l4-1 4 1V21l-2.5-2v-5.5z"/></svg>
+      </div>
+      <h3>Airport Pickup &amp; Transfers</h3>
+      <p>Arriving from abroad? We meet you at Kigali International Airport and handle all transfers throughout your stay.</p>
+    </div>
+
+    <div class="service-card reveal d3">
+      <div class="service-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6M9 8h2"/></svg>
+      </div>
+      <h3>Permit &amp; Visa Assistance</h3>
+      <p>We handle gorilla and chimpanzee trekking permits, plus guidance on Rwanda's visa-on-arrival process.</p>
+    </div>
+
+    <div class="service-card reveal d1">
+      <div class="service-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h2l1.5-5h11L19 17h2"/><rect x="5" y="12" width="14" height="7" rx="1.5"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/><path d="M7 12V9a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></svg>
+      </div>
+      <h3>Private Ground Transport</h3>
+      <p>Comfortable 4&times;4 vehicles with experienced drivers for all road travel between parks, lakes, and cities.</p>
+    </div>
+
+    <div class="service-card reveal d2">
+      <div class="service-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <h3>Custom Itinerary Planning</h3>
+      <p>Every trip is tailor-made — we design your day-by-day journey around your interests, time, and pace.</p>
+    </div>
+
+    <div class="service-card reveal d3">
+      <div class="service-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+      </div>
+      <h3>Certified Local Guides</h3>
+      <p>English-speaking, certified guides accompany every experience — knowledgeable, attentive, and personable.</p>
+    </div>
+
+    <div class="service-card reveal d1">
+      <div class="service-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7a2 2 0 0 0 2 2v9"/><path d="M7 3v7"/><path d="M11 3v7"/><path d="M17 3c-1.7 0-3 2-3 5s1.3 5 3 5v8"/></svg>
+      </div>
+      <h3>Dining &amp; Reservations</h3>
+      <p>From lakeside dinners to authentic local cuisine, we reserve and recommend the best places to eat.</p>
+    </div>
+
+    <div class="service-card reveal d2">
+      <div class="service-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a2 2 0 0 1 2-2h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2h-1C9.6 19 3 12.4 3 4z"/></svg>
+      </div>
+      <h3>24/7 Travel Support</h3>
+      <p>A direct line to our team throughout your trip — for changes, questions, or anything you need, any time.</p>
+    </div>
+
+    <div class="service-card reveal d3">
+      <div class="service-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1.5 1.8 1.5 3.6 0 5.4C10.5 5.6 10.5 3.8 12 2z"/><path d="M12 7.4V21"/><path d="M5 11c1.5 1.5 4.5 1.5 7-1 2.5 2.5 5.5 2.5 7 1"/><path d="M3 21h18"/></svg>
+      </div>
+      <h3>Honeymoon &amp; Special Occasions</h3>
+      <p>Romantic add-ons, surprise setups, and personal touches for honeymoons, anniversaries, and celebrations.</p>
+    </div>
+  </div>
+
+  <div class="services-cta reveal">
+    <a href="#contact" class="btn-gold">Plan Your Trip With Us</a>
+  </div>
+</section>
+
+<!-- ══════════════════ CONTACT ══════════════════ -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left reveal">
+      <p class="section-tag">Get In Touch</p>
+      <h2>Begin Your<br><em style="font-style:italic;color:var(--green-light)">Rwanda Story</em></h2>
+      <div class="divider"></div>
+      <p>Whether you're planning a gorilla trek, honeymoon, family safari or corporate retreat — we'll craft an experience that stays with you forever.</p>
+      <div class="contact-detail">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--gold)"><path d="M3 5a2 2 0 0 1 2-2h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 12l5 2v3a2 2 0 0 1-2 2h-1C9.6 19 3 12.4 3 4z"/></svg>
+        <a href="tel:+250792252491">+250 792 252 491</a>
+      </div>
+      <div class="contact-detail">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--gold)"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=ahezatours.travel@gmail.com" target="_blank" rel="noopener">ahezatours.travel@gmail.com</a>
+      </div>
+      <div class="contact-detail">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--gold)"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Kigali, Rwanda</span>
+      </div>
+      <div class="contact-detail">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--gold)"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
+        <a href="https://www.instagram.com/aheza.rw/" target="_blank" rel="noopener">@aheza.rw</a>
+      </div>
+      <a class="whatsapp-cta" href="https://wa.me/250792252491?text=Hi%20Aheza%20Tours!%20I'd%20like%20to%20plan%20a%20trip%20to%20Rwanda." target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+        Chat on WhatsApp
+      </a>
+    </div>
+
+    <div class="contact-form reveal d1">
+      <input type="text" id="cf-website" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" class="form-honeypot">
+      <div class="form-row">
+        <div class="form-group"><label>Full Name</label><input type="text" id="cf-name" placeholder="Your name"></div>
+        <div class="form-group"><label>Email Address</label><input type="email" id="cf-email" placeholder="your@email.com"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Country</label>
+          <select id="cf-country" class="country-select"></select>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <div class="phone-row">
+            <select id="cf-phone-code" class="phone-code-select"></select>
+            <input type="tel" id="cf-phone" placeholder="788 123 456">
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <div class="experience-label-row">
+          <label id="cfExpLabel">Experience of Interest</label>
+          <button type="button" class="experience-clear" id="cfExpClear" aria-controls="cfExpGrid" onclick="clearContactExperiences()" disabled>Clear selection</button>
+        </div>
+        <div class="plan-exp-grid contact-exp-grid" id="cfExpGrid" role="group" aria-labelledby="cfExpLabel">
+          <button type="button" class="plan-exp-btn" data-val="Gorilla Trekking" aria-pressed="false" onclick="toggleContactExp(this)">Gorilla Trekking</button>
+          <button type="button" class="plan-exp-btn" data-val="Akagera Safari" aria-pressed="false" onclick="toggleContactExp(this)">Akagera Safari</button>
+          <button type="button" class="plan-exp-btn" data-val="Lake Kivu Retreat" aria-pressed="false" onclick="toggleContactExp(this)">Lake Kivu Retreat</button>
+          <button type="button" class="plan-exp-btn" data-val="Kigali City Tour" aria-pressed="false" onclick="toggleContactExp(this)">Kigali City Tour</button>
+          <button type="button" class="plan-exp-btn" data-val="Nyungwe Forest" aria-pressed="false" onclick="toggleContactExp(this)">Nyungwe Forest</button>
+          <button type="button" class="plan-exp-btn" data-val="Cultural Experience" aria-pressed="false" onclick="toggleContactExp(this)">Cultural Experience</button>
+          <button type="button" class="plan-exp-btn" data-val="Custom Itinerary" aria-pressed="false" onclick="toggleContactExp(this)">Custom Itinerary</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>How Are You Travelling?</label>
+          <select id="cf-travel-type">
+            <option value="">— Select travel type —</option>
+            <option>Solo Traveller</option>
+            <option>Couple / Honeymoon</option>
+            <option>Family with Children</option>
+            <option>Group of Friends</option>
+            <option>Corporate / Team</option>
+            <option>School / Educational Group</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Travel Style</label>
+          <select id="cf-travel-style">
+            <option value="">— Select travel style —</option>
+            <option>Luxury</option>
+            <option>Modern &amp; Boutique</option>
+            <option>Mid-Range / Comfort</option>
+            <option>Budget-Friendly</option>
+            <option>Adventure / Rustic</option>
+            <option>Eco-Conscious</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Travel Dates</label><input type="text" id="cf-dates" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" pattern="\d{2}/\d{2}/\d{4}" title="Enter travel dates in DD/MM/YYYY format"></div>
+        <div class="form-group"><label>Number of People</label><input type="number" id="cf-num" placeholder="e.g. 4" min="1"></div>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea id="cf-msg" placeholder="Tell us about your dream Rwanda experience..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitContact()">Send Enquiry</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="assets/images/logo.png" alt="Aheza Tours &amp; Travel">
+      <div class="footer-brand-name">Aheza Tours &amp; Travel</div>
+      <div class="footer-tagline-sm">Memories That Stay</div>
+      <p>Crafting extraordinary Rwanda journeys — gorilla treks, lakeside escapes, safaris — with expert guides and five-star care.</p>
+      <div class="footer-social">
+        <!-- Instagram -->
+        <a class="social-btn" href="https://www.instagram.com/aheza.rw/" target="_blank" rel="noopener" title="Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </a>
+        <!-- WhatsApp -->
+        <a class="social-btn" href="https://wa.me/250792252491" target="_blank" rel="noopener" title="WhatsApp">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+          </svg>
+        </a>
+        <!-- Gmail -->
+        <a class="social-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=ahezatours.travel@gmail.com" target="_blank" rel="noopener" title="Email us">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 2-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/>
+          </svg>
+        </a>
+        <!-- Phone -->
+        <a class="social-btn" href="tel:+250792252491" title="Call us">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.95a16 16 0 0 0 6.06 6.06l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.79 17z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Experiences</h4>
+      <ul>
+        <li><a href="#experiences" onclick="setTimeout(function(){openBlog('gorilla')},400)">Gorilla Trekking</a></li>
+        <li><a href="#experiences" onclick="setTimeout(function(){openBlog('akagera')},400)">Cultural Experience</a></li>
+        <li><a href="#experiences" onclick="setTimeout(function(){openBlog('kivu')},400)">Lake Kivu</a></li>
+        <li><a href="#experiences" onclick="setTimeout(function(){openBlog('kigali')},400)">Kigali City</a></li>
+        <li><a href="#experiences" onclick="setTimeout(function(){openBlog('nyungwe')},400)">Nyungwe Forest</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#" onclick="openAboutModal()">About Us</a></li>
+        <li><a href="#why">Why Aheza</a></li>
+        <li><a href="#tips">Travel Tips</a></li>
+        <li><a href="#reviews">Guest Reviews</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=ahezatours.travel@gmail.com" target="_blank" rel="noopener">Work With Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+250792252491">+250 792 252 491</a></li>
+        <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=ahezatours.travel@gmail.com" target="_blank" rel="noopener">Email Us</a></li>
+        <li><a href="https://wa.me/250792252491" target="_blank" rel="noopener">WhatsApp Chat</a></li>
+        <li><a href="https://www.instagram.com/aheza.rw/" target="_blank" rel="noopener">@aheza.rw</a></li>
+        <li><span style="color:rgba(255,255,255,.38);font-size:.74rem">Kigali, Rwanda</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2026 Aheza Tours &amp; Travel. All rights reserved.</p>
+    <p>Memories That Stay</p>
+  </div>
+</footer>
+
+<!-- ══════════════════ PLAN YOUR TRIP MODAL ══════════════════ -->
+<div class="plan-modal" id="planModal" role="dialog" aria-modal="true" aria-label="Plan your trip">
+  <div class="plan-inner">
+    <button class="plan-close" onclick="closePlanModal()" aria-label="Close">&#10005;</button>
+    <div class="plan-left">
+      <p class="plan-tag">Start Planning</p>
+      <h2 class="plan-title">Your Rwanda<br><em>Journey Awaits</em></h2>
+      <div class="plan-divider"></div>
+      <p class="plan-sub">Tell us about your dream trip and we will craft a personalised itinerary just for you. Our team responds within 24 hours.</p>
+      <div class="plan-steps">
+        <div class="plan-step"><span class="plan-step-num">1</span><span>Choose your experience</span></div>
+        <div class="plan-step"><span class="plan-step-num">2</span><span>We build your itinerary</span></div>
+        <div class="plan-step"><span class="plan-step-num">3</span><span>You travel, we handle the rest</span></div>
+      </div>
+      <a class="plan-wa" href="https://wa.me/250792252491?text=Hi%20Aheza%20Tours!%20I%27d%20like%20to%20plan%20a%20trip%20to%20Rwanda." target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        Prefer to WhatsApp?
+      </a>
+    </div>
+    <div class="plan-right">
+      <div class="plan-exp-label">Select Experience(s)</div>
+      <div class="plan-exp-grid" id="planExpGrid">
+        <button type="button" class="plan-exp-btn" data-val="Gorilla Trekking" onclick="toggleExp(this)">Gorilla Trekking</button>
+        <button type="button" class="plan-exp-btn" data-val="Akagera Safari" onclick="toggleExp(this)">Akagera Safari</button>
+        <button type="button" class="plan-exp-btn" data-val="Lake Kivu Retreat" onclick="toggleExp(this)">Lake Kivu Retreat</button>
+        <button type="button" class="plan-exp-btn" data-val="Kigali City Tour" onclick="toggleExp(this)">Kigali City Tour</button>
+        <button type="button" class="plan-exp-btn" data-val="Nyungwe Forest" onclick="toggleExp(this)">Nyungwe Forest</button>
+        <button type="button" class="plan-exp-btn" data-val="Cultural Experience" onclick="toggleExp(this)">Cultural Experience</button>
+        <button type="button" class="plan-exp-btn" data-val="Custom Itinerary" onclick="toggleExp(this)">Custom Itinerary</button>
+      </div>
+      <div class="contact-form plan-contact-form">
+        <input type="text" id="pm-website" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" class="form-honeypot">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="pm-name" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="pm-email" placeholder="your@email.com">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Country</label>
+            <select id="pm-country" class="country-select"></select>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <div class="phone-row">
+              <select id="pm-phone-code" class="phone-code-select"></select>
+              <input type="tel" id="pm-phone" placeholder="788 123 456">
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>How Are You Travelling?</label>
+            <select id="pm-type">
+              <option value="">— Select travel type —</option>
+              <option>Solo Traveller</option>
+              <option>Couple / Honeymoon</option>
+              <option>Family with Children</option>
+              <option>Group of Friends</option>
+              <option>Corporate / Team</option>
+              <option>School / Educational Group</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Travel Style</label>
+            <select id="pm-style">
+              <option value="">— Select travel style —</option>
+              <option>Luxury</option>
+              <option>Modern &amp; Boutique</option>
+              <option>Mid-Range / Comfort</option>
+              <option>Budget-Friendly</option>
+              <option>Adventure / Rustic</option>
+              <option>Eco-Conscious</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Travel Dates</label>
+            <input type="text" id="pm-dates" placeholder="DD/MM/YYYY" maxlength="10" inputmode="numeric" pattern="\d{2}/\d{2}/\d{4}" title="Enter travel dates in DD/MM/YYYY format">
+          </div>
+          <div class="form-group">
+            <label>Number of People</label>
+            <input type="number" id="pm-num" placeholder="e.g. 4" min="1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="pm-msg" placeholder="Tell us about your dream Rwanda experience..."></textarea>
+        </div>
+        <button class="form-submit" id="planSubmitBtn" onclick="submitPlanModal()">Send Enquiry</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ ABOUT MODAL ══════════════════ -->
+<div class="blog-modal" id="aboutModal" role="dialog" aria-modal="true" aria-label="About Aheza Tours">
+  <div class="blog-inner" style="max-width:780px">
+    <button class="blog-close" onclick="closeAboutModal()" aria-label="Close">&#10005;</button>
+    <img class="blog-hero" src="assets/images/Rwanda, Africa.jpg" alt="Rwanda landscape — tea fields and green hills" style="height:360px;object-fit:cover;object-position:center 52%">
+    <div class="blog-body" style="padding:2.5rem 2rem 3rem">
+
+      <p class="section-tag" style="color:var(--gold);margin-bottom:.6rem">Kigali, Rwanda</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;margin-bottom:1.2rem;line-height:1.25">About Aheza Tours <em style="font-style:italic;color:var(--gold)">&amp; Travel</em></h2>
+
+      <p style="font-size:1.05rem;line-height:1.8;margin-bottom:1.4rem">
+        <strong>Aheza Tours &amp; Travel</strong> is a fully licensed Rwandan travel agency headquartered in <strong>Kigali, Rwanda</strong>. We specialise in crafting extraordinary, tailor-made journeys across the Land of a Thousand Hills — from heart-stopping gorilla treks in Volcanoes National Park to tranquil lake escapes on Lake Kivu, classic Big Five safaris in Akagera, and cultural immersions in one of Africa's most vibrant capital cities.
+      </p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-bottom:1.8rem">
+        <div style="background:rgba(180,148,82,.08);border-left:3px solid var(--gold);padding:1rem 1.2rem;border-radius:4px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);margin-bottom:.5rem"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <h4 style="font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem">Our Home</h4>
+          <p style="font-size:.92rem;line-height:1.6;margin:0">Based in Kigali, Rwanda — Africa's cleanest and most dynamic city, and the gateway to all of Rwanda's wonders.</p>
+        </div>
+        <div style="background:rgba(180,148,82,.08);border-left:3px solid var(--gold);padding:1rem 1.2rem;border-radius:4px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);margin-bottom:.5rem"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="m9.5 12 1.8 1.8L15 10.2"/></svg>
+          <h4 style="font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem">Fully Licensed</h4>
+          <p style="font-size:.92rem;line-height:1.6;margin:0">Officially registered and licensed in Rwanda, giving every traveller complete confidence and peace of mind.</p>
+        </div>
+        <div style="background:rgba(180,148,82,.08);border-left:3px solid var(--gold);padding:1rem 1.2rem;border-radius:4px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);margin-bottom:.5rem"><path d="M12 21s-7-4.5-7-11a7 7 0 0 1 14 0c0 6.5-7 11-7 11z"/><path d="M12 6v8"/><path d="M9 9c1.5 1.5 4.5 1.5 6 0"/></svg>
+          <h4 style="font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem">Our Mission</h4>
+          <p style="font-size:.92rem;line-height:1.6;margin:0">To create memories that stay — journeys rooted in authentic connection, responsible tourism and exceptional service.</p>
+        </div>
+        <div style="background:rgba(180,148,82,.08);border-left:3px solid var(--gold);padding:1rem 1.2rem;border-radius:4px">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold);margin-bottom:.5rem"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M16 11c2 0 3.5-1.3 3.5-3S18 5 16 5"/><path d="M22 20c0-2.8-2.4-5-5.5-5.6"/></svg>
+          <h4 style="font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem">Community First</h4>
+          <p style="font-size:.92rem;line-height:1.6;margin:0">We work with local guides, lodges, and artisans — ensuring that your visit directly uplifts Rwandan communities.</p>
+        </div>
+      </div>
+
+      <p style="font-size:1rem;line-height:1.8;margin-bottom:1.6rem">
+        Rwanda is a country of extraordinary contrasts — ancient misty forests, open savannas, glittering lakes, and a people whose warmth and resilience define the nation's spirit. At Aheza, we believe every traveller deserves to experience this magic not as a tourist, but as an honoured guest. Our certified local guides, curated itineraries, and 24/7 support ensure that from the moment you land at Kigali International Airport to your final sunrise over the hills, every detail is handled with care.
+      </p>
+
+      <div style="display:flex;gap:1rem;flex-wrap:wrap">
+        <a href="#contact" onclick="closeAboutModal()" class="btn-gold" style="text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;padding:.7rem 1.6rem">
+          Plan Your Rwanda Journey &#8594;
+        </a>
+        <a href="https://wa.me/250792252491?text=Hi%20Aheza%20Tours!%20I%27d%20like%20to%20know%20more%20about%20your%20agency." target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;padding:.7rem 1.4rem;border:1px solid var(--gold);color:var(--gold);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;border-radius:2px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ LIGHTBOX ══════════════════ -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()" aria-label="Close lightbox">&#10005;</button>
+  <img id="lbImg" src="" alt="Gallery image">
+</div>
+
+<!-- ══════════════════ TOAST ══════════════════ -->
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<!-- EmailJS SDK — sends contact form to ahezatours.travel@gmail.com -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  if (window.emailjs) {
+    emailjs.init({ publicKey: 'LPwkj_1s3G7dwIlF3' });
+  }
+</script>
+
+<script src="assets/js/countries.js"></script>
+<script src="assets/js/form-logic.js"></script>
+<script src="assets/js/main.js"></script>
+<script>
+  function openAboutModal() {
+    document.getElementById('aboutModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeAboutModal() {
+    document.getElementById('aboutModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('aboutModal').addEventListener('click', function(e) {
+    if (e.target === this) closeAboutModal();
+  });
+</script>
+</body>
+</html>
